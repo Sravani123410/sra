@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Chatbot</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .chatbox {
+    width: 350px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chatlogs {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid #eee;
+  }
+  .chat {
+    margin-bottom: 15px;
+  }
+  .chat.user .message {
+    background: #4a90e2;
+    color: white;
+    align-self: flex-end;
+  }
+  .chat.bot .message {
+    background: #eee;
+    color: #333;
+    align-self: flex-start;
+  }
+  .message {
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 70%;
+    display: inline-block;
+  }
+  .chat-form {
+    display: flex;
+    padding: 10px;
+    background: #fafafa;
+  }
+  .chat-form input[type="text"] {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+  }
+  .chat-form button {
+    background: #4a90e2;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .chat-form button:hover {
+    background: #357abd;
+  }
+</style>
+</head>
+<body>
+
+<div class="chatbox">
+  <div class="chatlogs" id="chatlogs"></div>
+  <form class="chat-form" id="chat-form">
+    <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off" required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const chatlogs = document.getElementById('chatlogs');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+
+  function appendMessage(sender, text) {
+    const chatDiv = document.createElement('div');
+    chatDiv.classList.add('chat', sender);
+
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message');
+    messageDiv.textContent = text;
+
+    chatDiv.appendChild(messageDiv);
+    chatlogs.appendChild(chatDiv);
+
+    chatlogs.scrollTop = chatlogs.scrollHeight; // scroll to bottom
+  }
+
+  function botResponse(input) {
+    // Simple echo bot with basic keywords
+    input = input.toLowerCase();
+
+    if (input.includes('hello') || input.includes('hi')) {
+      return "Hello! How can I help you today?";
+    }
+    if (input.includes('how are you')) {
+      return "I'm just a bot, but I'm doing great! Thanks for asking.";
+    }
+    if (input.includes('bye')) {
+      return "Goodbye! Have a great day!";
+    }
+    return "You said: " + input;
+  }
+
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const userInput = chatInput.value.trim();
+    if (!userInput) return;
+
+    appendMessage('user', userInput);
+    chatInput.value = '';
+
+    setTimeout(() => {
+      const response = botResponse(userInput);
+      appendMessage('bot', response);
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
